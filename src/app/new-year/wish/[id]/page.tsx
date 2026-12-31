@@ -1,6 +1,7 @@
-import { getGreeting } from "@/features/new-year/server";
+import { getGreeting, resolveWishToken } from "@/features/new-year/server";
+import { nameSlug, wishPath } from "@/features/new-year/links";
 import Experience from "@/features/new-year/Experience";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
 export const metadata = {
   metadataBase: new URL(
@@ -16,8 +17,14 @@ export const metadata = {
     images: [{ url: "/new-year/cover?v=2", width: 1200, height: 630, alt: "New Year Wishes 2027" }],
   },
 };
-export default async function Page({ params }: { params: { id: string } }) {
-  const wish = await getGreeting(params.id);
+export default async function Page({ params, searchParams }: {
+  params: { id: string };
+  searchParams: { k?: string | string[] };
+}) {
+  const token = await resolveWishToken(params.id, searchParams.k);
+  if (!token) notFound();
+  const wish = await getGreeting(token);
   if (!wish) notFound();
+  if (!searchParams.k || params.id !== nameSlug(wish.name)) redirect(wishPath(wish.name, token));
   return <Experience wish={wish} />;
 }

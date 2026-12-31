@@ -8,6 +8,15 @@ export const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 const tokenPattern = /^[a-f0-9]{64}$/;
 const adminPhoto = "/api/new-year/admin?photo=";
 
+export async function resolveWishToken(id: string, key?: string | string[]) {
+  if (key === undefined) return tokenPattern.test(id) ? id : null;
+  if (typeof key !== "string" || !/^[A-Za-z0-9_-]{24}$/.test(key)) return null;
+  const prefix = Buffer.from(key, "base64url").toString("hex");
+  const matches = await database()`select public_token from new_year_wishes
+    where public_token like ${prefix + "%"} and is_published limit 2`;
+  return matches.length === 1 ? matches[0].public_token as string : null;
+}
+
 export async function getGreeting(token: string): Promise<Greeting | null> {
   if (!tokenPattern.test(token)) return null;
   const [row] = await database()`select recipient_name as name,theme,tone,

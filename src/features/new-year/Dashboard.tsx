@@ -5,10 +5,11 @@ import { useAuth } from "@clerk/nextjs";
 import { checkpoint, recover, mergeDrafts, type Row } from "./recovery";
 import Experience, { Thumb } from "./Experience";
 import { themes, tones, notes, type Wish } from "./model";
+import { wishPath } from "./links";
 import s from "./dashboard.module.css";
 
 const api = "/api/new-year/admin";
-const link = (r: Row) => location.origin + "/new-year/wish/" + r.token;
+const link = (r: Row) => location.origin + wishPath(r.name, r.token!);
 async function compress(file: Blob) {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 20 * 1024 * 1024)
     throw new Error("Choose a JPEG, PNG or WebP up to 20 MB.");
