@@ -1,0 +1,165 @@
+.admin {
+  min-height: 100svh;
+  background: #f2f3ff;
+  color: #11193d;
+  font:
+    500 16px/1.4 "Space Grotesk",
+    sans-serif;
+  padding: 36px 14px;
+}
+.admin > div {
+  max-width: 920px;
+  margin: auto;
+}
+.admin h1 {
+  font-size: clamp(31px, 6vw, 58px);
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+.admin em {
+  font: 600 0.45em "IBM Plex Mono";
+  color: #2544e8;
+}
+.admin h2 {
+  font-size: 21px;
+  font-weight: 700;
+}
+.admin small {
+  font: 600 12px "IBM Plex Mono";
+  letter-spacing: 0.05em;
+}
+.admin fieldset {
+  min-width: 0;
+}
+.admin section {
+  background: #fffefa;
+  border: 2px solid;
+  border-radius: 17px;
+  padding: clamp(12px, 3vw, 25px);
+  margin: 20px 0;
+  box-shadow: 3px 4px #11193d;
+}
+.line {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+.grow {
+  flex: 1 1 200px;
+}
+.admin label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 7px;
+}
+.admin input,
+.admin select,
+.admin textarea {
+  font-size: 16px;
+  font-weight: 500;
+  display: block;
+  margin-top: 5px;
+  border: 1px solid #aab1cd;
+  background: white;
+  padding: 10px;
+  border-radius: 9px;
+  width: 100%;
+}
+.admin input[type="number"] {
+  width: 85px;
+}
+.admin textarea::placeholder {
+  color: #606886;
+}
+.admin button,
+.admin a,
+.preview > button {
+  display: inline-block;
+  border: 1.5px solid #11193d;
+  background: white;
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 44px;
+}
+.admin button:hover,
+.admin a:hover {
+  background: #d4ffa2;
+  color: #11193d;
+}
+.admin button:disabled {
+  opacity: 0.55;
+}
+.admin .primary,
+.preview > button {
+  background: #2546e9;
+  color: white;
+}
+.admin a {
+  background: #bcfa75;
+}
+.admin button img {
+  width: 55px;
+  height: 54px;
+  object-fit: contain;
+  display: inline-block;
+}
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.themes button {
+  padding: 5px;
+  font-size: clamp(12px, 3vw, 16px);
+}
+.themes button[aria-pressed="true"] {
+  outline: 3px solid #2546e9;
+}
+.status:not(:empty) {
+  position: sticky;
+  top: 6px;
+  z-index: 4;
+  background: #11193d;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+.preview {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: #101933;
+  margin: auto;
+  overscroll-behavior: contain;
+}
+.preview > button {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: block;
+  margin: auto;
+}
+@media (max-width: 600px) {
+  .themes span:first-child {
+    max-width: 100%;
+  }
+  .themes button {
+    overflow: hidden;
+  }
+  .themes button > span {
+    font-size: 6px;
+    height: 75px;
+  }
+  .line label {
+    flex: 1 1 145px;
+  }
+}

@@ -1,0 +1,564 @@
+.world,
+.thumb {
+  --ink: #11193d;
+  --cream: #fff9e7;
+  --blue: #244aff;
+  --lime: #bbfc61;
+  --gold: #ffcf39;
+  color: var(--ink);
+  text-align: center;
+  font:
+    600 16px/1.45 "Space Grotesk",
+    sans-serif;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.world {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px 18px;
+  overflow-wrap: anywhere;
+}
+.thumb {
+  height: 104px;
+  border-radius: 9px;
+  margin-bottom: 6px;
+  font-size: 10px;
+  pointer-events: none;
+}
+.retro_os {
+  background-color: var(--blue);
+  background-image:
+    linear-gradient(#ffffff28 1px, transparent 1px), linear-gradient(90deg, #ffffff28 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.window {
+  width: min(100%, 475px);
+  min-width: 0;
+  background: var(--cream);
+  border: 3px solid;
+  border-radius: 18px;
+  box-shadow: 6px 7px var(--ink);
+  outline: none;
+  position: relative;
+}
+.window header,
+.window footer,
+.label,
+.receipt strong {
+  font:
+    600 12px/1.4 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.025em;
+}
+.window header,
+.window footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  gap: 4px;
+}
+.window header {
+  border-radius: 15px 15px 0 0;
+  border-bottom: 3px solid;
+  background: #bcb2ff;
+}
+.window footer {
+  border-top: 1px dashed;
+  font-size: 11px;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 32px clamp(14px, 5vw, 36px);
+  animation: enter 0.45s both;
+}
+.content > * {
+  max-width: 100%;
+}
+.content h1 {
+  font-size: clamp(31px, 8vw, 48px);
+  line-height: 1.03;
+  font-weight: 700;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+.pc {
+  width: min(65%, 235px);
+  animation: float 3s ease-in-out infinite;
+}
+.thumb .pc {
+  height: 90px;
+  width: 100%;
+}
+.label {
+  background: var(--gold);
+  padding: 5px 12px;
+  border: 2px solid;
+  border-radius: 40px;
+  transform: rotate(-3deg);
+  text-transform: uppercase;
+}
+.content button {
+  background: var(--lime);
+  padding: 15px 20px;
+  min-height: 50px;
+  font-size: 17px;
+  font-weight: 700;
+  border: 2px solid;
+  border-radius: 10px;
+  box-shadow: 4px 4px var(--ink);
+  transition: transform 0.2s;
+}
+.content button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+.bar {
+  width: 100%;
+  border: 2px solid;
+  padding: 4px;
+  border-radius: 6px;
+  background: white;
+}
+.bar i {
+  display: block;
+  height: 22px;
+  transition: width 0.65s linear;
+  background: repeating-linear-gradient(90deg, var(--blue) 0 10px, transparent 10px 13px);
+}
+.receipt {
+  background: white;
+  width: 100%;
+  padding: 20px 13px;
+  border: 2px dashed;
+  animation: print 0.7s both;
+  font:
+    500 13px/1.35 "IBM Plex Mono",
+    monospace;
+}
+.receipt dl {
+  margin: 14px 0;
+  border-block: 1px dashed;
+}
+.receipt dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  text-align: left;
+}
+.receipt dd {
+  text-align: right;
+  font-weight: 700;
+  max-width: 58%;
+}
+.receipt b {
+  display: inline-block;
+  background: var(--lime);
+  padding: 6px 10px;
+}
+.photos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+.photos figure {
+  flex: 0 0 46%;
+  background: white;
+  padding: 7px 7px 22px;
+  box-shadow: 2px 5px 15px #14121a30;
+  --tilt: -6deg;
+  animation: reveal 0.6s both;
+}
+.photos figure:nth-child(2) {
+  --tilt: 6deg;
+}
+.photos figure:only-child {
+  flex-basis: 92%;
+}
+.photos img {
+  width: 100%;
+  object-fit: contain;
+  max-height: 26svh;
+}
+.photos figure:only-child img {
+  max-height: 47svh;
+}
+.note {
+  white-space: pre-line;
+  font-size: 18px;
+  font-weight: 500;
+}
+.midnight {
+  --ink: #fff5dd;
+  --gold: #efd398;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 15% 0, #293a61, transparent 65%),
+    radial-gradient(ellipse at bottom right, #43384b, transparent 60%), #070e22;
+}
+.midnight:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1.6px 1.6px at 14px 12px, #fff, transparent) 0 0/69px 79px,
+    radial-gradient(2px 2px at 30px 53px, #ffe8ba, transparent) 0 0/105px 91px;
+  animation: glow 3s alternate infinite;
+  z-index: -1;
+}
+.midnight .window {
+  background: linear-gradient(130deg, #ffffff10, #08112688);
+  backdrop-filter: blur(7px);
+  border: 1px solid #ffdf9e55;
+  border-radius: 28px;
+  box-shadow: 0 25px 90px #01061670;
+}
+.midnight header,
+.midnight footer {
+  background: none;
+  color: var(--gold);
+  border: none;
+  justify-content: center;
+  letter-spacing: 0.14em;
+  padding: 24px 0;
+  text-transform: uppercase;
+}
+.midnight header span:first-child,
+.midnight footer {
+  display: none;
+}
+.midnight .content {
+  animation: fade 1.2s both;
+  padding-bottom: 46px;
+}
+.clock {
+  font:
+    400 4.6em/1 "Bodoni Moda",
+    Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.14em;
+  text-shadow: 0 0 26px #f5d39760;
+}
+.clock span {
+  font-size: 0.4em;
+  animation: glow 2s alternate infinite;
+}
+.midnight h1,
+.midnight .note {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+.midnight .note {
+  font-size: 21px;
+  line-height: 1.5;
+  color: #e1e5f1;
+}
+.midnight .label {
+  background: none;
+  border: none;
+  color: #d6deed;
+  transform: none;
+  letter-spacing: 0.12em;
+}
+.midnight button {
+  border: none;
+  border-radius: 40px;
+  box-shadow: 0 5px 26px #dcb56836;
+  background: linear-gradient(110deg, #c8a667, #ffedc8, #d2ac67);
+  color: #10182f;
+}
+.midnight .bar {
+  padding: 0;
+  border: none;
+  background: #ffffff20;
+}
+.midnight .bar i {
+  background: var(--gold);
+  height: 4px;
+  box-shadow: 0 0 14px var(--gold);
+}
+.midnight .receipt {
+  border: 1px solid #dabc7f99;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #e7c18133, #11204280, #b6c2dd29);
+  font: 400 14px "Space Grotesk";
+  animation: fade 1.2s both;
+}
+.midnight .receipt strong,
+.midnight .receipt b {
+  color: var(--gold);
+  background: none;
+  letter-spacing: 0.13em;
+}
+.midnight .receipt dl {
+  border: 0;
+}
+.midnight .photos figure {
+  animation-name: fade;
+  background: none;
+  padding: 4px;
+  border: 1px solid var(--gold);
+}
+.scrapbook {
+  --ink: #1c4937;
+  background: repeating-linear-gradient(transparent 0 27px, #45799538 27px 28px), #f7e6c6;
+}
+.scrapbook .window {
+  background: #fffaf0;
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 6px 19px #674a2f30;
+  transform: rotate(-0.6deg);
+}
+.scrapbook .window:before,
+.scrapbook figure:before {
+  content: "";
+  position: absolute;
+  left: 32%;
+  width: 36%;
+  top: -12px;
+  height: 26px;
+  background: repeating-linear-gradient(45deg, #8fccedcc 0 6px, #a4d7f5cc 6px 12px);
+  transform: rotate(5deg);
+  z-index: 1;
+}
+.scrapbook header {
+  background: none;
+  border-bottom: 2px dotted;
+  padding-top: 26px;
+  color: #7c2734;
+}
+.stamp {
+  display: flex;
+  align-items: center;
+  position: relative;
+  transform: rotate(-7deg);
+  font:
+    700 4.3em/1 "Fraunces",
+    Georgia,
+    serif;
+  color: #fff7df;
+  padding: 0.24em 0.2em 0.12em;
+  background: #bc4e21;
+  border: 4px dashed #fff7df;
+  outline: 3px solid #bc4e21;
+  margin: 0.2em 0;
+}
+.stamp i,
+.stamp span {
+  position: absolute;
+  font:
+    700 0.55em/1 "Caveat",
+    cursive;
+  color: #752633;
+  top: -0.65em;
+  left: -0.45em;
+  transform: rotate(-9deg);
+}
+.stamp span {
+  left: auto;
+  right: -0.85em;
+  top: 1.42em;
+  background: #add9f5;
+  padding: 0.12em;
+  border-radius: 50%;
+  color: #224a35;
+}
+.scrapbook h1,
+.scrapbook .note,
+.scrapbook .label {
+  font:
+    700 clamp(36px, 8vw, 49px) / 1 "Caveat",
+    cursive;
+  letter-spacing: 0;
+}
+.scrapbook .note {
+  font-size: 28px;
+  line-height: 1.2;
+  color: #752633;
+}
+.scrapbook .label {
+  font-size: 22px;
+  background: #b7def1;
+  text-transform: none;
+  border: 0;
+  border-radius: 0;
+  transform: rotate(2deg);
+}
+.scrapbook button {
+  background: #204b39;
+  border: 0;
+  border-radius: 2px;
+  color: white;
+  box-shadow: 4px 4px #de7437;
+  transform: rotate(-2deg);
+}
+.scrapbook .receipt {
+  background: #ffe1ac;
+  color: #732636;
+  border: 3px double;
+  outline: 2px dashed;
+  outline-offset: 3px;
+  transform: rotate(2deg);
+}
+.scrapbook .receipt b {
+  background: none;
+  border: 2px solid;
+  transform: rotate(-3deg);
+}
+.scrapbook .bar i {
+  background: #ba4c21;
+}
+.scrapbook figure {
+  position: relative;
+  margin-block: 9px;
+}
+.party {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+.party i {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 17px;
+  background: #ff754e;
+  animation: fall 3s linear 2;
+}
+.party i:nth-child(3n) {
+  background: var(--gold);
+}
+.party i:nth-child(3n + 1) {
+  background: var(--lime);
+}
+.scrapbook .party i {
+  border-radius: 50%;
+  background: #c26a31;
+}
+.scrapbook .party i:nth-child(even) {
+  background: #93c8e4;
+}
+.midnight .party i {
+  display: none;
+}
+.midnight .party b {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  background: repeating-conic-gradient(var(--gold) 0deg 2deg, transparent 3deg 16deg);
+  mask-image: radial-gradient(closest-side, transparent 20%, black 70%, transparent);
+  animation: burst 2s ease-out 3 both;
+}
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes fall {
+  to {
+    transform: translate(24px, 115vh) rotate(690deg);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+@keyframes glow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.83);
+  }
+  to {
+    transform: rotate(var(--tilt));
+  }
+}
+@media (max-width: 380px) {
+  .window header,
+  .window footer {
+    font-size: 10px;
+    padding-inline: 10px;
+  }
+  .clock,
+  .stamp {
+    font-size: 3.4em;
+  }
+  .receipt {
+    font-size: 12px;
+  }
+  .thumb .stamp,
+  .thumb .clock {
+    font-size: 2.8em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world *,
+  .thumb * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .party {
+    display: none;
+  }
+}

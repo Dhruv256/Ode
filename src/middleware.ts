@@ -31,6 +31,7 @@ export const config = {
   // Public recipient pages (/askout/[slug] and /api/askout/[slug]) stay out.
   // Next statically analyzes this field, so these entries must remain literals.
   matcher: [
+    "/new-year/admin/:path*", "/api/new-year/admin/:path*",
     "/dashboard/:path*", "/create/:path*", "/settings/:path*", "/project/:path*", "/askout/create/:path*",
     "/sign-in/:path*", "/sign-up/:path*",
     "/api/media/sign/:path*", "/api/projects/:path*", "/api/websites/:path*", "/api/hampers/:path*", "/api/askouts/:path*",
