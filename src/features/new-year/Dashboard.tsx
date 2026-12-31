@@ -1,19 +1,14 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
+import { useAuth } from "@clerk/nextjs";
+import { checkpoint, recover, mergeDrafts, type Row } from "./recovery";
 import Experience, { Thumb } from "./Experience";
 import { themes, tones, notes, type Wish } from "./model";
 import s from "./dashboard.module.css";
 
-type Row = Wish & { key: string; dirty?: boolean };
 const api = "/api/new-year/admin";
 const link = (r: Row) => location.origin + "/new-year/wish/" + r.token;
-async function request(path = "", init?: RequestInit) {
-  const response = await fetch(api + path, { cache: "no-store", ...init });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Could not save. Please retry.");
-  return data;
-}
 async function compress(file: Blob) {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 20 * 1024 * 1024)
     throw new Error("Choose a JPEG, PNG or WebP up to 20 MB.");
@@ -50,7 +45,31 @@ function Preview({ wish, close }: { wish: Wish; close: () => void }) {
     </dialog>
   );
 }
-export default function Dashboard() {
+export default function Dashboard({ owner }: { owner: string }) {
+  const { getToken, isLoaded, userId } = useAuth();
+  const auth = useRef(getToken);
+  auth.current = getToken;
+  const [expired, setExpired] = useState(false);
+  const [backupFailed, setBackupFailed] = useState(false);
+  const previous = useRef<Row[]>([]);
+  const request = useCallback(async (path = "", init?: RequestInit) => {
+    for (const refresh of [false, true]) {
+      const token = await auth.current({ skipCache: refresh }).catch(() => null);
+      if (!token) continue;
+      const headers = new Headers(init?.headers);
+      headers.set("Authorization", "Bearer " + token);
+      const response = await fetch(api + path, { cache: "no-store", ...init, headers });
+      // Retry only a rejected authentication, never an ambiguous write.
+      if (response.status === 401) continue;
+      if (response.status === 403) break;
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not save. Please retry.");
+      setExpired(false);
+      return data;
+    }
+    setExpired(true);
+    throw new Error("Sign in in a separate tab, then retry here.");
+  }, []);
   const [rows, setRows] = useState<Row[]>([]),
     [theme, choose] = useState<Wish["theme"]>("retro_os");
   const [names, paste] = useState(""),
@@ -59,7 +78,10 @@ export default function Dashboard() {
   const [busy, work] = useState("Loading greetings…"),
     [notice, say] = useState(""),
     [failed, fail] = useState(false);
+  const loaded = useRef(false);
+  const [attempt, retry] = useState(0);
   useEffect(() => {
+    if (!isLoaded || userId !== owner || loaded.current) return;
     let stored: string | null = null;
     try {
       stored = localStorage.getItem("friendship-theme");
@@ -68,9 +90,19 @@ export default function Dashboard() {
     }
     if (stored && Object.hasOwn(themes, stored)) choose(stored as Wish["theme"]);
     let active = true;
-    request()
-      .then((data: Wish[]) => {
-        if (active) setRows(data.map((w) => ({ ...w, key: w.id! })));
+    work("Loading greetings…");
+    Promise.all([request(), recover(owner).catch(() => {
+      if (active) setBackupFailed(true);
+      return [];
+    })])
+      .then(([data, edits]) => {
+        if (!active) return;
+        loaded.current = true;
+        fail(false);
+        const restored = mergeDrafts(data, edits);
+        previous.current = restored;
+        setRows(restored);
+        if (edits.length) say("Restored unsaved changes from this browser. Review before saving.");
       })
       .catch(() => {
         if (active) fail(true);
@@ -81,7 +113,16 @@ export default function Dashboard() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [isLoaded, owner, userId, request, attempt]);
+  useEffect(() => {
+    if (!loaded.current) return;
+    void checkpoint(owner, previous.current, rows).catch(() => setBackupFailed(true));
+    previous.current = rows;
+    if (!rows.some(row => row.dirty)) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = true; };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [owner, rows]);
   const parsed = names
     .split(/[,;\n]/)
     .map((n) => n.trim())
@@ -125,11 +166,14 @@ export default function Dashboard() {
     if (batch.some((r) => !r.name.trim())) return say("Give each new friend a name first.");
     await run("Saving…", async () => {
       for (const r of batch) {
+        const { id, name, theme, tone, message, photos } = r;
         const saved = await request("", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...r, published: publish ?? r.published }),
+          body: JSON.stringify({ id, name, theme, tone, message, photos, published: publish ?? r.published }),
         });
+        // Complete the browser cleanup before reporting success, even on an immediate reload.
+        if (r.dirty) await checkpoint(owner, [r], []).catch(() => setBackupFailed(true));
         patch(r.key, { ...saved, dirty: false });
       }
       say(batch.length === 1 ? "Saved for " + batch[0].name : "Saved " + batch.length + " greetings.");
@@ -151,20 +195,22 @@ export default function Dashboard() {
       <main className={s.admin}>
         <div>
           <header>
-            <small>ODE &nbsp; / &nbsp; PRIVATE STUDIO</small>
-            <h1>
-              Friendship OS <em>v2027.0</em>
-            </h1>
+            <a href="/dashboard">← Ode dashboard</a>
+            <h1>New Year Wishes <em>2027</em></h1>
             <p>
               {rows.length} friends · {live.length} live · {changed.length} unsaved
             </p>
           </header>
           <div role="status" className={s.status}>
-            {busy || notice}
+            {isLoaded && userId !== owner ? "Sign in to continue." : busy || notice}
           </div>
-          {failed ? (
+          {backupFailed && <p role="alert">Browser backup unavailable. Keep this tab open until you save.</p>}
+          {(expired || (isLoaded && userId !== owner)) && (
+            <a href="/dashboard" target="_blank" rel="noopener noreferrer">Open Ode to reconnect ↗</a>
+          )}
+          {isLoaded && userId !== owner ? null : failed ? (
             <p>
-              Couldn’t load greetings. <button onClick={() => location.reload()}>Retry</button>
+              Couldn’t load greetings. <button onClick={() => retry(n => n + 1)}>Retry</button>
             </p>
           ) : (
             <fieldset disabled={!!busy}>

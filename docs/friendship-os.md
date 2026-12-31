@@ -1,4 +1,4 @@
-# Friendship OS v2027.0
+# New Year Update
 
 Visit /new-year/admin and use Continue with Google for the designated creator. If Clerk is already signed in under another method or account, sign out and return using Google. The dashboard and API independently require an active, non-impersonated Clerk session with a matching verified primary email and verified Google account. The Clerk client must have one active session and report Google as its latest authentication strategy.
 

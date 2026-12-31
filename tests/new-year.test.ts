@@ -3,6 +3,19 @@ import { GET, POST, DELETE } from "@/app/api/new-year/admin/route";
 import { requireAdmin } from "@/features/new-year/auth";
 import { parsePhoto } from "@/features/new-year/storage";
 import { save, getGreeting } from "@/features/new-year/server";
+import { mergeDrafts, type Row } from "@/features/new-year/recovery";
+
+it("restores unsaved text and photos without changing live links or duplicating saved rows", () => {
+  const edit: Row = { id:"one", key:"temp", name:"A", dirty:true, message:"my note", theme:"retro_os",
+    tone:"funny", published:false, photos:["data:image/jpeg;base64,abc"] };
+  const fresh = { ...edit, id:undefined, key:"new" };
+  const cloud = { ...edit, message:"old", photos:[], published:true, token:"original" };
+  const result = mergeDrafts([cloud, {...cloud,id:"two"}], [fresh,edit]);
+  expect(result).toHaveLength(3);
+  expect(result[0]).toEqual(fresh);
+  expect(result[1]).toMatchObject({...edit, published:true, token:"original"});
+  expect(result[2].id).toBe("two");
+});
 
 const state = vi.hoisted(() => ({
   id: "user_fixture",

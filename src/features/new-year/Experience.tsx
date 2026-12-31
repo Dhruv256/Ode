@@ -106,7 +106,7 @@ export default function Experience({ wish: w }: { wish: Greeting }) {
       {page === 4 && <Party />}
       <section className={s.window} tabIndex={-1} ref={box}>
         <header>
-          <span aria-hidden>● ● ●</span> Friendship OS v2027.0{" "}
+          <span aria-hidden>● ● ●</span> New Year Update{" "}
           <span aria-hidden>{w.theme === "retro_os" ? "▣" : "✦"}</span>
         </header>
         <div className={s.content} key={page}>

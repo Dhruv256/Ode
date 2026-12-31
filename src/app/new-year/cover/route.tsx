@@ -24,7 +24,7 @@ export function GET() {
               borderBottom: "6px solid #101940",
             }}
           >
-            FRIENDSHIP OS / v2027.0
+            NEW YEAR UPDATE / 2027
           </div>
           <div style={{ display: "flex", margin: "auto", fontSize: 142, fontWeight: 900 }}>Hello, 2027!</div>
           <div

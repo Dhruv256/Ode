@@ -14,7 +14,7 @@ import type { AskOut } from "@/features/askout/types";
 import { ASK_OUT_THEMES } from "@/features/askout/config";
 type WebsiteRow = { id: string; project: BirthdayProject; local?: boolean; created_at: string; updated_at: string };
 const date = (value: string) => new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-export default function DashboardPage({ section = "dashboard", ownerKey = "device" }: { section?: "dashboard" | "websites"; ownerKey?: string }) {
+export default function DashboardPage({ section = "dashboard", ownerKey = "device", showWishes = false }: { section?: "dashboard" | "websites"; ownerKey?: string; showWishes?: boolean }) {
   const [websites, setWebsites] = useState<WebsiteRow[]>([]), [hampers, setHampers] = useState<Hamper[]>([]), [askOuts, setAskOuts] = useState<AskOut[]>([]), [ready, setReady] = useState(false), [message, setMessage] = useState(""), [deleting, setDeleting] = useState<WebsiteRow | null>(null), [busy, setBusy] = useState(false);
   async function load() {
     const local = localWebsites(ownerKey);
@@ -39,6 +39,7 @@ export default function DashboardPage({ section = "dashboard", ownerKey = "devic
   return <StudioShell section={section}>
     <p className={styles.eyebrow}>Your Ode studio</p><h1 className={styles.title}>{section === "dashboard" ? "What are we making?" : "Birthday websites"}</h1>
     <p className={styles.subtitle}>{section === "dashboard" ? "A whole little world. Or a few good things, tucked together. Start with someone you love." : "A different world for every person. Each with its own story, style and link."}</p>
+    {showWishes && section === "dashboard" && <Link href="/dashboard/new-year" prefetch={false} className={styles.quietButton}>New Year Wishes · Open drafts &amp; create greetings ↗</Link>}
     {section === "dashboard" && <div className={styles.choices}>
       <Link href="/create?new=1" className={styles.choice}><ItemIcon type="photo" size={48} /><strong>Create a birthday website</strong><small>Their photos, their stories, their own little corner of the internet.</small><span>Make their world ↗</span></Link>
       <Link href="/dashboard/hamper/new" className={styles.choice}><ItemIcon type="gift" size={48} /><strong>Send a digital hamper</strong><small>A note, a song, a memory. Wrap up the things that feel like them.</small><span>Pack something lovely ↗</span></Link>

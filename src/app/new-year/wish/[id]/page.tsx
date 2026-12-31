@@ -8,12 +8,12 @@ export const metadata = {
       ? process.env.NEXT_PUBLIC_APP_URL
       : "https://ode-flame.vercel.app",
   ),
-  title: "Friendship OS · A 2027 surprise",
+  title: "New Year Wishes · A 2027 surprise",
   description: "A New Year update from Dhruv is waiting for you.",
   openGraph: {
-    title: "Your Friendship OS update is ready!",
+    title: "Your 2027 update is ready!",
     description: "Open your personal New Year surprise from Dhruv.",
-    images: [{ url: "/new-year/cover", width: 1200, height: 630, alt: "Friendship OS 2027" }],
+    images: [{ url: "/new-year/cover?v=2", width: 1200, height: 630, alt: "New Year Wishes 2027" }],
   },
 };
 export default async function Page({ params }: { params: { id: string } }) {
