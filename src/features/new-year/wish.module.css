@@ -187,6 +187,16 @@
 .photos figure:only-child {
   flex-basis: 92%;
 }
+.photos img[hidden] {
+  display: none;
+}
+.placeholder {
+  display: grid;
+  place-items: center;
+  min-height: min(22svh, 158px);
+  background: #8d96b22b;
+  font-size: 13px;
+}
 .photos img {
   width: 100%;
   object-fit: contain;

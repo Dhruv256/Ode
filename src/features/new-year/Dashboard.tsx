@@ -19,15 +19,15 @@ async function compress(file: Blob) {
     await img.decode();
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d")!;
-    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
     canvas.width = Math.max(1, Math.round(img.width * scale));
     canvas.height = Math.max(1, Math.round(img.height * scale));
     ctx.fillStyle = "white";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    for (const q of [0.86, 0.76, 0.64, 0.5]) {
+    for (const q of [0.8, 0.72, 0.64, 0.55, 0.45]) {
       const src = canvas.toDataURL("image/jpeg", q);
-      if (src.length < 1199900 && src.startsWith("data:image/jpeg;")) return src;
+      if (src.startsWith("data:image/jpeg;") && (src.length < 400000 || (q === 0.45 && src.length < 1199900))) return src;
     }
     throw new Error("Try a smaller image.");
   } finally {

@@ -3,6 +3,7 @@ import { nameSlug, wishPath } from "@/features/new-year/links";
 import Experience from "@/features/new-year/Experience";
 import { notFound, redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
+export const preferredRegion = "nrt1";
 export const metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL?.startsWith("https://")

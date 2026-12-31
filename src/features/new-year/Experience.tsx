@@ -80,6 +80,36 @@ function Party() {
     </div>
   );
 }
+function Memory({ url, index, name }: { url: string; index: number; name: string }) {
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [attempt, setAttempt] = useState(0);
+  const image = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    // Fast requests can finish before React attaches event handlers.
+    const element = image.current;
+    if (element?.complete) setState(element.naturalWidth ? "ready" : "error");
+  }, [url, attempt]);
+  return (
+    <figure style={{ animationDelay: index * 0.12 + "s" }}>
+      <img
+        key={attempt}
+        ref={image}
+        src={url}
+        loading="eager"
+        decoding="async"
+        alt={"Memory " + (index + 1) + " with " + name}
+        onLoad={() => setState("ready")}
+        onError={() => setState("error")}
+        hidden={state !== "ready"}
+      />
+      {state === "loading" && <span className={s.placeholder} role="status">Loading photo…</span>}
+      {state === "error" && (
+        <button onClick={() => { setState("loading"); setAttempt(n => n + 1); }}>Retry photo</button>
+      )}
+    </figure>
+  );
+}
+
 export default function Experience({ wish: w }: { wish: Greeting }) {
   const [page, set] = useState(0),
     [step, tick] = useState(0);
@@ -109,7 +139,7 @@ export default function Experience({ wish: w }: { wish: Greeting }) {
           <span aria-hidden>● ● ●</span> New Year Update{" "}
           <span aria-hidden>{w.theme === "retro_os" ? "▣" : "✦"}</span>
         </header>
-        <div className={s.content} key={page}>
+        <div className={s.content} key={page} style={page === 3 ? { display: "none" } : undefined}>
           {page === 0 && (
             <>
               <Artwork theme={w.theme} />
@@ -170,19 +200,6 @@ export default function Experience({ wish: w }: { wish: Greeting }) {
               </button>
             </>
           )}
-          {page === 3 && (
-            <>
-              <h1>Memories Unlocked</h1>
-              <div className={s.photos}>
-                {w.photos.map((url, i) => (
-                  <figure key={i} style={{ animationDelay: i * 0.22 + "s" }}>
-                    <img src={url} alt={"Memory " + (i + 1) + " with " + w.name} />
-                  </figure>
-                ))}
-              </div>
-              <button onClick={() => set(4)}>Open my message →</button>
-            </>
-          )}
           {page === 4 && (
             <>
               <p className={s.note}>{w.message.trim() || notes[w.tone]}</p>
@@ -196,6 +213,19 @@ export default function Experience({ wish: w }: { wish: Greeting }) {
             </>
           )}
         </div>
+        {/* Keep these exact image nodes mounted from first paint through replay.
+            Private responses are no-store, so remounting can download them again. */}
+        {w.photos.length > 0 && (
+          <div className={s.content} style={page === 3 ? undefined : { display: "none" }}>
+            <h1>Memories Unlocked</h1>
+            <div className={s.photos}>
+              {w.photos.map((url, i) => (
+                <Memory key={i} url={url} index={i} name={w.name} />
+              ))}
+            </div>
+            <button onClick={() => set(4)}>Open my message →</button>
+          </div>
+        )}
         <footer aria-hidden>
           ODE &nbsp; ✳ &nbsp; 2027{" "}
           <span>{Array.from({ length: 5 }, (_, i) => (i <= page ? "●" : "○")).join(" ")}</span> 0{page + 1} /
